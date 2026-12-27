@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forest Fire Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Forest Fire Prediction</h1>
+    <p>Enter weather conditions to predict Fire Weather Index (FWI).</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Temperature</label>
+        <input type="number" step="any" name="Temperature" required>
+
+        <label>Relative Humidity (RH)</label>
+        <input type="number" step="any" name="RH" required>
+
+        <label>Wind Speed (Ws)</label>
+        <input type="number" step="any" name="Ws" required>
+
+        <label>Rain</label>
+        <input type="number" step="any" name="Rain" required>
+
+        <label>FFMC</label>
+        <input type="number" step="any" name="FFMC" required>
+
+        <label>DMC</label>
+        <input type="number" step="any" name="DMC" required>
+
+        <label>ISI</label>
+        <input type="number" step="any" name="ISI" required>
+
+        <label>Classes</label>
+        <select name="Classes" required>
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <label>Region</label>
+        <select name="Region" required>
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <button type="submit">Predict FWI</button>
+
+    </form>
+
+    {% if prediction is defined %}
+        <div class="result">
+            Predicted FWI: {{ prediction }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
